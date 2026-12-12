@@ -24,6 +24,30 @@
           "value": "该猜想询问，对任意大小的路径图，是否可以通过检验不同奇偶性的玻尔频率有无重合，充要地判定均匀平均混合。 若能对 Kang 已知肯定情形之外的某个无穷族给出统一构造，就能证实猜想在更多模数上成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes modulus three and its two-vertex path, permits coinciding mode pairs in parity comparisons and treats all diagonal and off-diagonal ordered vertex pairs in the mixing identity.",
+        "correspondence": {
+          "conclusion": "For every admissible modulus, existence of a single uniformizing time law is equivalent to the absence of parity collisions among ordered mode pairs.",
+          "correspondence": "Adding one to each finite vertex index aligns the spectral kernel with the manuscript. Equality of remainders modulo two for any equal positive frequency expresses absence of a collision.",
+          "definitions": "Equations One dot One through One dot Three specify the probability average of the walk mixing matrix. Section Two gives the path spectral expansion. Definition Three dot One identifies a shared positive frequency with discordant mode-gap parity.",
+          "hypotheses": "The modulus is an integer at least three. The walk uses the unweighted path adjacency and permits an arbitrary Borel probability measure on real time.",
+          "reviewer": "site-review-QCEjntGgK-XuXI_LnjQSaLlZiKaCMDQz1Rb3PIJO8Nk",
+          "scope": "The target covers all admissible moduli. Kang established necessity and Viren established the finite equivalence through modulus sixty-four. Section Seven also asks for a uniform construction on an infinite family outside Kang’s positive cases.",
+          "source_statement": "Viren states Conjecture 1.5 on page three of the second arXiv version and explicitly asks for a proof or refutation in the first question of Section Seven on page twelve."
+        },
+        "dependencies": "The proposition imports Mathlib and uses the finite sine and cosine spectral expression, complex exponentiation and squared norm, real measures and the integral. The paper and earlier results identify the source and known directions.",
+        "domains": "Moduli are natural numbers with lower bound three, vertex indices have path cardinality, increasing mode indices are positive integers below the modulus and time lies on the real line.",
+        "evidence": {
+          "audit_sha256": "eb9b02a67881d25d2e289d65b5054ec4613ef717d02daba6229c308be3ee8ffb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8682d9b675b67fcb779400a57e886cb4cb94f4ff7dd0077c02b43274e755dcc"
+        },
+        "nonvacuity": "The path has at least two vertices and at least one increasing mode pair. The probability law has total mass one and must satisfy the specified nonzero average for each vertex pair.",
+        "preparer": "site-publication-679d4ac444158110b2da9208da8b20472b2e0c1b",
+        "reviewer": "site-review-QCEjntGgK-XuXI_LnjQSaLlZiKaCMDQz1Rb3PIJO8Nk",
+        "source_sha256": "d774b6579951b37b05b03162a7db89848a4908e70bd974a8df3d50e0af2ada03",
+        "target_digest": "f6b7817349f0431bd360c63b0b41b9e1c49fbcc6e6e439ed6c76e63a9d13d05c"
+      },
       "source": {
         "authors": [
           "Shourya Viren"
@@ -34,7 +58,7 @@
         "revision": "679d4ac444158110b2da9208da8b20472b2e0c1b",
         "sha256": "d774b6579951b37b05b03162a7db89848a4908e70bd974a8df3d50e0af2ada03"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6b7817349f0431bd360c63b0b41b9e1c49fbcc6e6e439ed6c76e63a9d13d05c"
     }
   }
