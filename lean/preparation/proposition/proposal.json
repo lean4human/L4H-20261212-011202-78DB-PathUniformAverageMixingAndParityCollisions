@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or refute Viren’s conjecture that for every integer $q\\ge 3$, the path $P_{q-1}$ has uniform average mixing if and only if its Bohr frequencies have no parity collision.",
+      "id": "universal-equivalence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 ≤ q →\n    let eigenvalue (r : ℕ) : ℝ :=\n      2 * Real.cos ((r : ℝ) * Real.pi / (q : ℝ))\n    let sine (r : ℕ) (j : Fin (q - 1)) : ℝ :=\n      Real.sin ((r : ℝ) * ((j.val : ℝ) + 1) * Real.pi / (q : ℝ))\n    let mixingEntry (t : ℝ) (j k : Fin (q - 1)) : ℝ :=\n      Complex.normSq (Finset.sum (Finset.range (q - 1)) (fun m =>\n        let r := m + 1\n        let projectorEntry : ℝ := (2 / (q : ℝ)) * sine r j * sine r k\n        Complex.exp (Complex.I * (t : ℂ) * (eigenvalue r : ℂ)) *\n          (projectorEntry : ℂ)))\n    (∃ μ : MeasureTheory.Measure ℝ, μ Set.univ = 1 ∧\n      ∀ j k : Fin (q - 1),\n        MeasureTheory.integral μ (fun t => mixingEntry t j k) = 1 / ((q - 1 : ℕ) : ℝ)) ↔\n      (∀ r s u v : ℕ, 1 ≤ r → r < s → s < q → 1 ≤ u → u < v → v < q →\n        eigenvalue r - eigenvalue s = eigenvalue u - eigenvalue v →\n        (s - r) % 2 = (v - u) % 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $N=q-1$ and let $A$ be the adjacency matrix of $P_N$, with $A_{jk}=1$ when $|j-k|=1$ and $A_{jk}=0$ otherwise. Take $U(t)=\\exp(\\mathrm{i}tA)$ for $t\\in\\mathbb R$.",
+      "id": "path-walk-kernel",
+      "lean_fragment": "    let eigenvalue (r : ℕ) : ℝ :=\n      2 * Real.cos ((r : ℝ) * Real.pi / (q : ℝ))\n    let sine (r : ℕ) (j : Fin (q - 1)) : ℝ :=\n      Real.sin ((r : ℝ) * ((j.val : ℝ) + 1) * Real.pi / (q : ℝ))\n    let mixingEntry (t : ℝ) (j k : Fin (q - 1)) : ℝ :=\n      Complex.normSq (Finset.sum (Finset.range (q - 1)) (fun m =>\n        let r := m + 1\n        let projectorEntry : ℝ := (2 / (q : ℝ)) * sine r j * sine r k\n        Complex.exp (Complex.I * (t : ℂ) * (eigenvalue r : ℂ)) *\n          (projectorEntry : ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Uniform average mixing means that there exists a Borel probability measure $\\mu$ on $\\mathbb R$ such that\n$$\\int_{\\mathbb R}|U(t)_{jk}|^2\\,d\\mu(t)=\\frac{1}{N}\\qquad(1\\le j,k\\le N).$$\nThe same measure must work for all ordered vertex pairs.",
+      "id": "probability-average",
+      "lean_fragment": "    (∃ μ : MeasureTheory.Measure ℝ, μ Set.univ = 1 ∧\n      ∀ j k : Fin (q - 1),\n        MeasureTheory.integral μ (fun t => mixingEntry t j k) = 1 / ((q - 1 : ℕ) : ℝ)) ↔",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The eigenvalues are $\\theta_r=2\\cos(r\\pi/q)$ for $1\\le r\\le N$. For $1\\le r<s\\le N$, define the positive Bohr frequency $\\Delta_{rs}=\\theta_r-\\theta_s$.",
+      "id": "mode-spectrum",
+      "lean_fragment": "    let eigenvalue (r : ℕ) : ℝ :=\n      2 * Real.cos ((r : ℝ) * Real.pi / (q : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A parity collision occurs if two pairs $1\\le r<s\\le N$ and $1\\le u<v\\le N$ satisfy\n$$\\Delta_{rs}=\\Delta_{uv}\\quad\\text{and}\\quad s-r\\not\\equiv v-u\\pmod{2}.$$",
+      "id": "parity-collision",
+      "lean_fragment": "      (∀ r s u v : ℕ, 1 ≤ r → r < s → s < q → 1 ≤ u → u < v → v < q →\n        eigenvalue r - eigenvalue s = eigenvalue u - eigenvalue v →\n        (s - r) % 2 = (v - u) % 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The modulus $q$ ranges over all natural numbers with $q\\ge 3$. There is no restriction on the support of the time law.",
+      "id": "modulus-and-time-law",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 ≤ q →\n    let eigenvalue (r : ℕ) : ℝ :=\n      2 * Real.cos ((r : ℝ) * Real.pi / (q : ℝ))\n    let sine (r : ℕ) (j : Fin (q - 1)) : ℝ :=\n      Real.sin ((r : ℝ) * ((j.val : ℝ) + 1) * Real.pi / (q : ℝ))\n    let mixingEntry (t : ℝ) (j k : Fin (q - 1)) : ℝ :=\n      Complex.normSq (Finset.sum (Finset.range (q - 1)) (fun m =>\n        let r := m + 1\n        let projectorEntry : ℝ := (2 / (q : ℝ)) * sine r j * sine r k\n        Complex.exp (Complex.I * (t : ℂ) * (eigenvalue r : ℂ)) *\n          (projectorEntry : ℂ)))\n    (∃ μ : MeasureTheory.Measure ℝ, μ Set.univ = 1 ∧\n      ∀ j k : Fin (q - 1),\n        MeasureTheory.integral μ (fun t => mixingEntry t j k) = 1 / ((q - 1 : ℕ) : ℝ)) ↔",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-679d4ac444158110b2da9208da8b20472b2e0c1b",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the conjecture for every admissible modulus. It uses the path spectral expansion for the transition probabilities and expresses the absence of a collision by comparing the parities of all pairs with equal frequency.",
+      "credit": "Shourya Viren posed the conjecture and combined new finite certificates with earlier path results to classify paths with two through sixty-three vertices. M. Kang established the collision obstruction and the prime, twice-prime and power-of-two positive families. Baptista, Coutinho and Marques introduced averaging over general time distributions in the work cited by Viren.",
+      "motivation": "Uniform average mixing for a continuous time quantum walk asks whether a random observation time can make the destination uniform for every starting vertex. The conjecture asks whether a coincidence of frequencies from mode pairs of opposite gap parities is the only obstruction.",
+      "statement": "Prove or refute Viren’s conjecture that for every integer $q\\ge 3$, the path $P_{q-1}$ has uniform average mixing if and only if its Bohr frequencies have no parity collision.\n\nWrite $N=q-1$ and let $A$ be the adjacency matrix of $P_N$, with $A_{jk}=1$ when $|j-k|=1$ and $A_{jk}=0$ otherwise. Take $U(t)=\\exp(\\mathrm{i}tA)$ for $t\\in\\mathbb R$. Uniform average mixing means that there exists a Borel probability measure $\\mu$ on $\\mathbb R$ such that\n$$\\int_{\\mathbb R}|U(t)_{jk}|^2\\,d\\mu(t)=\\frac{1}{N}\\qquad(1\\le j,k\\le N).$$\nThe same measure must work for all ordered vertex pairs.\n\nThe eigenvalues are $\\theta_r=2\\cos(r\\pi/q)$ for $1\\le r\\le N$. For $1\\le r<s\\le N$, define the positive Bohr frequency $\\Delta_{rs}=\\theta_r-\\theta_s$. A parity collision occurs if two pairs $1\\le r<s\\le N$ and $1\\le u<v\\le N$ satisfy\n$$\\Delta_{rs}=\\Delta_{uv}\\quad\\text{and}\\quad s-r\\not\\equiv v-u\\pmod{2}.$$",
+      "title": "Uniform average mixing and parity collisions on paths"
+    },
+    "zh": {
+      "contribution": "形式化对所有允许的模数陈述该猜想。它用路径图的谱展开定义转移概率，并要求频率相等的任意两对模态具有相同的指标差奇偶性。",
+      "credit": "Shourya Viren 提出该猜想，并将新的有限证书与既有路径图结果结合，完成二至六十三个顶点的分类。M. Kang 证明了奇偶冲突障碍，并证明模数为素数、素数的两倍或二的幂时存在均匀平均混合。Viren 引用的 Baptista、Coutinho 和 Marques 的工作采用一般时间分布进行平均。",
+      "motivation": "连续时间量子游走的均匀平均混合询问，能否随机选择观测时刻，使从每个起点出发的终点分布都均匀。猜想询问，指标差奇偶性不同的模态对给出相同频率，是否是实现均匀平均混合的唯一障碍。",
+      "statement": "证明或否证 Viren 的猜想。对每个整数 $q\\ge 3$，路径图 $P_{q-1}$ 具有均匀平均混合，当且仅当其玻尔频率没有奇偶冲突。\n\n记 $N=q-1$，令 $A$ 为路径图 $P_N$ 的邻接矩阵。若 $|j-k|=1$，则 $A_{jk}=1$，其余条目为零。对 $t\\in\\mathbb R$ 取 $U(t)=\\exp(\\mathrm{i}tA)$。均匀平均混合指存在实数轴上的博雷尔概率测度 $\\mu$，使得\n$$\\int_{\\mathbb R}|U(t)_{jk}|^2\\,d\\mu(t)=\\frac{1}{N}\\qquad(1\\le j,k\\le N).$$\n同一个测度须同时满足所有有序顶点对的等式。\n\n特征值为 $\\theta_r=2\\cos(r\\pi/q)$，其中 $1\\le r\\le N$。对 $1\\le r<s\\le N$，定义正玻尔频率 $\\Delta_{rs}=\\theta_r-\\theta_s$。如果有两对指标 $1\\le r<s\\le N$、$1\\le u<v\\le N$ 满足\n$$\\Delta_{rs}=\\Delta_{uv}\\quad\\text{且}\\quad s-r\\not\\equiv v-u\\pmod{2},$$\n就发生奇偶冲突。",
+      "title": "路径图的均匀平均混合与玻尔频率的奇偶冲突"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011202-78DB-PathUniformAverageMixingAndParityCollisions",
+  "review_scope": {
+    "boundary_cases": "The target includes modulus three and its two-vertex path, permits coinciding mode pairs in parity comparisons and treats all diagonal and off-diagonal ordered vertex pairs in the mixing identity.",
+    "correspondence": {
+      "conclusion": "For every admissible modulus, existence of a single uniformizing time law is equivalent to the absence of parity collisions among ordered mode pairs.",
+      "correspondence": "Adding one to each finite vertex index aligns the spectral kernel with the manuscript. Equality of remainders modulo two for any equal positive frequency expresses absence of a collision.",
+      "definitions": "Equations One dot One through One dot Three specify the probability average of the walk mixing matrix. Section Two gives the path spectral expansion. Definition Three dot One identifies a shared positive frequency with discordant mode-gap parity.",
+      "hypotheses": "The modulus is an integer at least three. The walk uses the unweighted path adjacency and permits an arbitrary Borel probability measure on real time.",
+      "reviewer": "site-review-QCEjntGgK-XuXI_LnjQSaLlZiKaCMDQz1Rb3PIJO8Nk",
+      "scope": "The target covers all admissible moduli. Kang established necessity and Viren established the finite equivalence through modulus sixty-four. Section Seven also asks for a uniform construction on an infinite family outside Kang’s positive cases.",
+      "source_statement": "Viren states Conjecture 1.5 on page three of the second arXiv version and explicitly asks for a proof or refutation in the first question of Section Seven on page twelve."
+    },
+    "dependencies": "The proposition imports Mathlib and uses the finite sine and cosine spectral expression, complex exponentiation and squared norm, real measures and the integral. The paper and earlier results identify the source and known directions.",
+    "domains": "Moduli are natural numbers with lower bound three, vertex indices have path cardinality, increasing mode indices are positive integers below the modulus and time lies on the real line.",
+    "nonvacuity": "The path has at least two vertices and at least one increasing mode pair. The probability law has total mass one and must satisfy the specified nonzero average for each vertex pair.",
+    "preparer": "site-publication-679d4ac444158110b2da9208da8b20472b2e0c1b",
+    "reviewer": "site-review-QCEjntGgK-XuXI_LnjQSaLlZiKaCMDQz1Rb3PIJO8Nk",
+    "source_sha256": "d774b6579951b37b05b03162a7db89848a4908e70bd974a8df3d50e0af2ada03",
+    "target_digest": "f6b7817349f0431bd360c63b0b41b9e1c49fbcc6e6e439ed6c76e63a9d13d05c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shourya Viren"
+    ],
+    "locator": "Conjecture One dot Five on page three and the first question in Section Seven on page twelve",
+    "path": "README.md",
+    "prior_credit": "M. Kang proved the parity-collision obstruction and established uniform average mixing for prime moduli, twice-prime moduli and powers of two. Shourya Viren supplied finite certificates and combined them with Kang’s results to classify paths with two through sixty-three vertices.",
+    "revision": "679d4ac444158110b2da9208da8b20472b2e0c1b",
+    "sha256": "d774b6579951b37b05b03162a7db89848a4908e70bd974a8df3d50e0af2ada03"
+  },
+  "source_digest": "d774b6579951b37b05b03162a7db89848a4908e70bd974a8df3d50e0af2ada03",
+  "sources": {
+    "README.md": {
+      "sha256": "d774b6579951b37b05b03162a7db89848a4908e70bd974a8df3d50e0af2ada03"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ q : ℕ, 3 ≤ q →\n    let eigenvalue (r : ℕ) : ℝ :=\n      2 * Real.cos ((r : ℝ) * Real.pi / (q : ℝ))\n    let sine (r : ℕ) (j : Fin (q - 1)) : ℝ :=\n      Real.sin ((r : ℝ) * ((j.val : ℝ) + 1) * Real.pi / (q : ℝ))\n    let mixingEntry (t : ℝ) (j k : Fin (q - 1)) : ℝ :=\n      Complex.normSq (Finset.sum (Finset.range (q - 1)) (fun m =>\n        let r := m + 1\n        let projectorEntry : ℝ := (2 / (q : ℝ)) * sine r j * sine r k\n        Complex.exp (Complex.I * (t : ℂ) * (eigenvalue r : ℂ)) *\n          (projectorEntry : ℂ)))\n    (∃ μ : MeasureTheory.Measure ℝ, μ Set.univ = 1 ∧\n      ∀ j k : Fin (q - 1),\n        MeasureTheory.integral μ (fun t => mixingEntry t j k) = 1 / ((q - 1 : ℕ) : ℝ)) ↔\n      (∀ r s u v : ℕ, 1 ≤ r → r < s → s < q → 1 ≤ u → u < v → v < q →\n        eigenvalue r - eigenvalue s = eigenvalue u - eigenvalue v →\n        (s - r) % 2 = (v - u) % 2)\n",
+    "state": "preparing",
+    "target_digest": "f6b7817349f0431bd360c63b0b41b9e1c49fbcc6e6e439ed6c76e63a9d13d05c"
+  },
+  "target_id": "proposition"
+}

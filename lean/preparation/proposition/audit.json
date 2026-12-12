@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Modulus three is included and the quantifier has no ceiling. A collision-bearing modulus tests the obstruction direction within the same proposition.",
+      "clause": "universal-equivalence",
+      "conclusion": "Both implications are present. Uniform mixing implies no parity collision, and absence of a parity collision implies existence of uniform mixing.",
+      "definitions": "The left property is the existence of one uniformizing time law. The right property asserts parity consistency for every pair of equal positive frequencies.",
+      "dependencies": "Conjecture 1.5 supplies the universal biconditional. Equations One dot One through One dot Three, Section Two and Definition Three dot One specify its predicates.",
+      "hypotheses": "The lower bound is exactly three. Integer moduli from the source and natural number moduli in Lean designate the same values under this bound.",
+      "nonvacuity": "The first admissible modulus gives an actual two-vertex path, and the theorem asks for an average over every ordered vertex pair at each modulus.",
+      "quantifiers": "The universal modulus quantifier is outermost. For each modulus at least three, the two properties are linked by a biconditional.",
+      "scope_and_credit": "The conjecture is Viren’s original question. Proposition Three dot Three credits Kang for necessity, and Corollary One dot Three covers the finite range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Adding one to each finite vertex index includes the positions one and the number of vertices, with the same kernel for endpoints, diagonal entries and interior vertices.",
+      "clause": "path-walk-kernel",
+      "conclusion": "The product of the two sine factors times twice the reciprocal of the modulus is the spectral projector entry. The phase uses the positive imaginary sign and the squared complex norm gives the stated entrywise modulus square.",
+      "definitions": "The unweighted path has adjacency one between consecutive vertices and zero elsewhere. Its walk entry is the complex exponential phase summed against the sine projectors, and the squared norm gives mixing.",
+      "dependencies": "Equation One dot One identifies the modulus square. Section Two writes the adjacency exponential as a sum of phases multiplied by normalized sine eigenvector projectors.",
+      "hypotheses": "The lower bound on the modulus ensures a positive path size and a nonzero denominator. Coefficients of the projectors are real and are cast into the complex numbers in the sum.",
+      "nonvacuity": "The sum contains every eigenmode of a path of at least two vertices. Each ordered pair receives the corresponding spectral entry of the specified adjacency.",
+      "quantifiers": "At the chosen modulus the kernel is defined for every real time and both finite vertex indices, and it sums all modes from one to the number of vertices.",
+      "scope_and_credit": "The spectral expression is the one used by Viren for ordinary unweighted paths; the frozen target uses the entrywise form of the same walk.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The integral includes all of real time and the vertex quantifiers include equal indices. Discrete and continuous probability measures are both allowed.",
+      "clause": "probability-average",
+      "conclusion": "Every integral has right hand side the reciprocal of the path size. The entrywise equalities give the all-ones matrix scaled by the same reciprocal.",
+      "definitions": "A real measure of total mass one on the standard Borel structure represents the time law. The integral is the expectation of the mixing entry.",
+      "dependencies": "Equations One dot Two and One dot Three give the measure and the matrix expectation. The preceding definition supplies its entries as squared complex moduli.",
+      "hypotheses": "The measure has mass one and the path has at least two vertices. For each pair the squared spectral sum is bounded and continuous, hence integrable against this finite measure.",
+      "nonvacuity": "The total mass condition excludes the zero measure. Each vertex pair has a nonzero target average because the cardinality of the path is positive.",
+      "quantifiers": "The existential measure binder lies outside both universal vertex binders. Thus one measure supplies the integral for all ordered pairs at the given modulus.",
+      "scope_and_credit": "Viren adopts the time-law framework of Baptista, Coutinho and Marques. The conjecture uses that framework for each unweighted path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modes one and the number of vertices are both included. Consecutive modes and the pair of extreme modes use the same frequency definition.",
+      "clause": "mode-spectrum",
+      "conclusion": "The Lean real cosine has the stated argument and factor. Cosine is strictly decreasing on the relevant interval, so increasing pairs give the positive differences used in the source.",
+      "definitions": "The eigenvalue is twice the cosine of the mode index multiplied by pi and divided by the modulus. Positive Bohr frequencies subtract the later mode eigenvalue from the earlier one.",
+      "dependencies": "Section One, subsection Two and the start of Section Two both give the eigenvalue formula. Section Three, subsection One specifies the sign of the differences.",
+      "hypotheses": "The modulus bound makes the real denominator nonzero. The ordered mode indices are in the interval for the path spectrum.",
+      "nonvacuity": "A two-vertex path already supplies two modes and one increasing pair. Each larger path has its full finite spectrum in the sum.",
+      "quantifiers": "Each mode index used by the mixing sum or an increasing frequency pair lies between one and the number of vertices inclusive.",
+      "scope_and_credit": "The calculation uses the real eigenvalues of the unweighted path in Viren’s paper and the positive Bohr frequencies in its Definition Three dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An identical pair satisfies the requested parity agreement. The paper’s modulus twelve example compares mode gaps of two and one at the same frequency.",
+      "clause": "parity-collision",
+      "conclusion": "The manuscript calls equal frequencies with unequal residues a collision. Lean requires equality of the residues for every occurrence of equal frequencies, which is the absence of that collision.",
+      "definitions": "Each positive frequency is a difference of earlier and later eigenvalues. Mode-gap parity is represented by the natural-number remainder on division by two.",
+      "dependencies": "Definition Three dot One supplies the repeated frequency and parity condition. The earlier spectral formula fixes the exact real values that are compared.",
+      "hypotheses": "Both pairs start at a positive index, have strictly increasing entries and end below the modulus. The index subtractions therefore give their ordinary positive gaps.",
+      "nonvacuity": "The frequency test compares actual path modes. Its antecedent allows genuine coincidences, including the opposite-parity coincidence exhibited at modulus twelve.",
+      "quantifiers": "Four natural indices range universally over two independently chosen increasing pairs. Equality of their real frequency differences is the antecedent.",
+      "scope_and_credit": "Kang is credited in Viren’s Proposition Three dot Three for the obstruction. Viren asks whether this obstruction is complete for all admissible moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus three is included. A time law may have atoms or a density and may assign mass to either positive or negative times.",
+      "clause": "modulus-and-time-law",
+      "conclusion": "The chosen law must make all vertex-pair averages uniform. This preserves the scope of the conjecture over the allowed time distributions.",
+      "definitions": "The probability condition is total mass one on the whole real line. The time coordinate is real and the measure appears directly in the average.",
+      "dependencies": "The arbitrary Borel time law is stated in Section One, subsection One. The specialization to paths starts with the modulus bound in Section Two.",
+      "hypotheses": "The lower modulus bound is the only modulus restriction. Support and smoothness are unrestricted for the candidate time law.",
+      "nonvacuity": "There are real probability measures and at least two vertices at each allowed modulus. Meeting the uniformity condition imposes extra constraints on the choice of measure.",
+      "quantifiers": "All natural moduli at least three are covered. For each modulus the witness may be any real Borel probability measure that meets every entrywise average.",
+      "scope_and_credit": "Viren poses the general conjecture under the original random-time definition. The support and explicit density questions in Section Seven ask for additional properties.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8682d9b675b67fcb779400a57e886cb4cb94f4ff7dd0077c02b43274e755dcc",
+  "repository": "lean4human/L4H-20261212-011202-78DB-PathUniformAverageMixingAndParityCollisions",
+  "reviewer_operation": "site-review-QCEjntGgK-XuXI_LnjQSaLlZiKaCMDQz1Rb3PIJO8Nk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full proposition is the universal biconditional in Conjecture 1.5, repeated as the first question in Section Seven. The clauses cover the modulus and path, spectral walk entries, the one Borel probability measure shared by all ordered vertex pairs, the exact positive frequencies and the absence of an equal-frequency collision between pairs with opposite gap parities. The source and the frozen Lean statement agree on the quantifier domains and both implications. The requested construction of an infinite further family is a separately worded question in the source.",
+  "source_digest": "d774b6579951b37b05b03162a7db89848a4908e70bd974a8df3d50e0af2ada03",
+  "target_id": "proposition"
+}
